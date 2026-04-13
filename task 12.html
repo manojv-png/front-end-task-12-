@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(120deg, #84fab0, #8fd3f4);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #555;
+      color: white;
+    }
+
+    #box {
+      width: 100px;
+      height: 100px;
+      background-color: coral;
+      margin-top: 20px;
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .animate {
+      animation: moveBox 1s forwards;
+    }
+
+    @keyframes moveBox {
+      0% { left: 0; transform: rotate(0deg); }
+      50% { left: 150px; transform: rotate(180deg); }
+      100% { left: 0; transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Fun Interaction Page</h1>
+  <p>Click buttons to trigger JavaScript functions and animations</p>
+
+  <button onclick="changeColor()">Change Background</button>
+  <button onclick="showMessage()">Show Message</button>
+  <button onclick="animateBox()">Animate Box</button>
+
+  <div id="box"></div>
+
+  <script>
+    // Function to change background color
+    function changeColor() {
+      const colors = ["#ff9a9e", "#fad0c4", "#fbc2eb", "#a18cd1"];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      document.body.style.background = randomColor;
+    }
+
+    // Function to show alert message
+    function showMessage() {
+      alert("Hello! You triggered a JavaScript event 🎉");
+    }
+
+    // Function to animate the box
+    function animateBox() {
+      const box = document.getElementById("box");
+      box.classList.remove("animate");
+      void box.offsetWidth; // Restart animation
+      box.classList.add("animate");
+    }
+
+    // Event listener example
+    document.getElementById("box").addEventListener("mouseover", function() {
+      this.style.backgroundColor = "purple";
+    });
+
+    document.getElementById("box").addEventListener("mouseout", function() {
+      this.style.backgroundColor = "coral";
+    });
+  </script>
+
+</body>
+</html>
